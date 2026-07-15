@@ -1,0 +1,55 @@
+﻿@model ProyectoFinal_MoraCristian.Models.Carrera
+
+@{
+    ViewData["Title"] = "Editar Carrera";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto" style="max-width: 600px; border-top: 5px solid #5a1832;">
+        <div class="card-header text-white text-center" style="background-color: #5a1832;">
+            <h4 class="m-0 fw-bold"><i class="bi bi-pencil-square me-2"></i>EDITAR CARRERA</h4>
+            <small>Modifique los parámetros necesarios de la carrera académica</small>
+        </div>
+        
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <!-- El Código es Llave Primaria, lo dejamos readonly para que no se pueda alterar -->
+                <div class="mb-3">
+                    <label asp-for="Codigo" class="form-label fw-bold">Código de Carrera</label>
+                    <input asp-for="Codigo" class="form-control bg-light" readonly />
+                    <span asp-validation-for="Codigo" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreCarrera" class="form-label fw-bold">Nombre de la Carrera</label>
+                    <input asp-for="NombreCarrera" class="form-control" placeholder="Ej. INGENIERIA EN SISTEMAS" />
+                    <span asp-validation-for="NombreCarrera" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Estado" class="form-label fw-bold">Estado Operativo</label>
+                    <select asp-for="Estado" class="form-select">
+                        <option value="Activa">Activa</option>
+                        <option value="Inactiva">Inactiva</option>
+                    </select>
+                    <span asp-validation-for="Estado" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a asp-action="Index" class="btn btn-light border fw-bold px-3">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #5a1832;">
+                        <i class="bi bi-download me-1"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,47 @@
+﻿@model ProyectoFinal_MoraCristian.Models.UsuarioApplication
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0" style="border-top: 5px solid #5a1832 !important;">
+                <div class="card-header bg-white pt-4 pb-3 text-center">
+                    <div class="p-3 rounded-circle bg-light d-inline-block shadow-sm mb-3" style="border: 2px solid #5a1832;">
+                        <i class="bi bi-person-fill" style="font-size: 4rem; color: #5a1832;"></i>
+                    </div>
+                    <h2 class="fw-bold" style="color: #5a1832;">@Model.NombreCompleto</h2>
+                    <p class="text-muted mb-0">Sistema Virtual de Matrícula &bull; Estudiante</p>
+                </div>
+                
+                <div class="card-body p-4 bg-light">
+                    <h5 class="fw-bold mb-4 text-uppercase text-secondary small tracking-wide" style="letter-spacing: 1px;">
+                        Datos Personales Registrados
+                    </h5>
+                    
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Cédula / Identificación</label>
+                            <div class="p-2 bg-white rounded border">@Model.Identificacion</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Teléfono</label>
+                            <div class="p-2 bg-white rounded border">@Model.Telefono</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Correo Institucional</label>
+                            <div class="p-2 bg-white rounded border text-lowercase">@Model.Email</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white p-3 d-flex justify-content-between align-items-center">
+                    <span class="badge bg-success px-3 py-2 fs-6">Estado: Activo</span>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
