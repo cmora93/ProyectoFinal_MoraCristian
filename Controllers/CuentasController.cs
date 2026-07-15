@@ -107,10 +107,10 @@ namespace ProyectoFinal_MoraCristian.Controllers
 
                 if (resultado.Succeeded)
                 {
-                    // ¡AQUÍ ASIGNAMOS EL ROL DE ADMINISTRADOR!
+                    //AQUÍ ASIGNAMOS EL ROL DE ADMINISTRADOR
                     await _userManager.AddToRoleAsync(usuario, "Administrador");
 
-                    // Iniciamos sesión y mandamos al panel de control de Carreras
+                    //Iniciamos sesión y mandamos al panel de control de Carreras
                     await _signInManager.SignInAsync(usuario, isPersistent: false);
                     return RedirectToAction("Index", "Carreras");
                 }
@@ -166,14 +166,15 @@ namespace ProyectoFinal_MoraCristian.Controllers
             return View("~/Views/Home/Index.cshtml", model);
         }
 
-        // GET: Cuentas/LogOut
-        [Authorize]
+        // POST: Cuentas/LogOut
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> LogOut()
         {
-            // 1. Destruye la cookie de autenticación del usuario actual
+            // 1.usuario actual
             await _signInManager.SignOutAsync();
 
-            // 2. Redirige limpiamente a la pantalla principal (Home/Index)
+            // 2. Redirige la pantalla principal (Home/Index)
             return RedirectToAction("Index", "Home");
         }
     }

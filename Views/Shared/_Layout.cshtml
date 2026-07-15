@@ -66,8 +66,8 @@
                             <!-- El nombre personalizado -->
                             <span class="text-white me-3">¡Hola, @nombreAMostrar!</span>
 
-                            <!-- BOTÓN DE CERRAR SESIÓN CORREGIDO -->
-                            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                            <!-- CERRAR SESIÓN -->
+                            <form class="form-inline" asp-controller="Cuentas" asp-action="LogOut" method="post">
                                 <button type="submit" class="btn btn-sm btn-outline-light fw-bold px-3">Cerrar Sesión</button>
                             </form>
                         </div>
