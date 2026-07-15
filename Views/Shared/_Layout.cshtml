@@ -1,49 +1,93 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ProyectoFinal_MoraCristian.Models.UsuarioApplication> SignInManager
+@inject UserManager<ProyectoFinal_MoraCristian.Models.UsuarioApplication> UserManager
+@using ProyectoFinal_MoraCristian.Models
+@inject UserManager<UsuarioApplication> UserManager
+
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ProyectoFinal_MoraCristian</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ProyectoFinal_MoraCristian.styles.css" asp-append-version="true" />
+    <title>@ViewData["Title"] - Sistema Matrícula</title>
+    <!-- Bootstrap CSS desde CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom box-shadow mb-3" style="background-color: #5a1832;">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ProyectoFinal_MoraCristian</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">SISTEMA MATRÍCULA</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+                        
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            @* =================================================================
+                               NAVEGACIÓN PARA ADMINISTRADORES
+                            ================================================================= *@
+                            if (User.IsInRole("Administrador"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white fw-bold" asp-controller="Carreras" asp-action="Index">Gestionar Carreras</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white-50" asp-controller="Cursos" asp-action="Index">Gestionar Cursos</a>
+                                </li>
+                            }
+                            @* =================================================================
+                               NAVEGACIÓN PARA ESTUDIANTES
+                            ================================================================= *@
+                  
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white fw-bold" asp-controller="Estudiantes" asp-action="Perfil">Mi Perfil</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Matricula" asp-action="SeleccionarCursos">Matricular Cursos</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <!-- Bloque de cierre de sesión a la derecha -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        var usuarioActual = await UserManager.GetUserAsync(User);
+                        var nombreAMostrar = usuarioActual != null && !string.IsNullOrEmpty(usuarioActual.NombreCompleto) 
+                                             ? usuarioActual.NombreCompleto 
+                                             : User.Identity.Name;
+
+                        <div class="d-flex align-items-center">
+                            <!-- El nombre personalizado -->
+                            <span class="text-white me-3">¡Hola, @nombreAMostrar!</span>
+
+                            <!-- BOTÓN DE CERRAR SESIÓN -->
+                            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-lightfw-bold px-3">Cerrar Sesión</button>
+                            </form>
+                        </div>
+                    }
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ProyectoFinal_MoraCristian - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- Bootstrap JS desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

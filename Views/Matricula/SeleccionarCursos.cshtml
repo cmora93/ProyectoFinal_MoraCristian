@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ProyectoFinal_MoraCristian.Models.Curso>
+
+@{
+    ViewData["Title"] = "Seleccionar Cursos";
+}
+
+<div class="container mt-4">
+    <div class="p-3 mb-4 text-dark bg-light rounded border-start border-4 shadow-sm" style="border-color: #5a1832 !important;">
+        <h4 class="mb-1 fw-bold" style="color: #5a1832;">Oferta Académica: @ViewBag.NombreCarrera</h4>
+        <p class="text-muted mb-0 small">Seleccione los cursos disponibles que desea inscribir en su periodo académico actual.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3" style="width: 15%;">Código</th>
+                        <th style="width: 40%;">Asignatura</th>
+                        <th style="width: 20%;">Horario</th>
+                        <th style="width: 10%;">Créditos</th>
+                        <th class="text-center" style="width: 15%;">Inscripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted p-4">No hay cursos disponibles configurados para esta carrera.</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-bold text-secondary">@item.Codigo</td>
+                            <td class="fw-bold text-dark">@item.NombreCurso</td>
+                            <td class="text-muted small"><i class="bi bi-clock me-1"></i>@item.Horario</td>
+                            <td><span class="badge bg-secondary">@item.Creditos Cred.</span></td>
+                            <td class="text-center">
+                                <form asp-action="ConfirmarMatriculaCurso" method="post">
+                                    <input type="hidden" name="cursoCodigo" value="@item.Codigo" />
+                                    <button type="submit" class="btn btn-sm text-white fw-bold px-3 shadow-sm" style="background-color: #5a1832;">
+                                        <i class="bi bi-plus-circle me-1"></i> Inscribir
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

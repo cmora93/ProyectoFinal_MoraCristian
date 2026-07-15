@@ -1,0 +1,73 @@
+﻿@model ProyectoFinal_MoraCristian.Models.Curso
+
+@{
+    ViewData["Title"] = "Agregar Curso";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto" style="max-width: 600px; border-top: 5px solid #5a1832;">
+        <div class="card-header text-white text-center" style="background-color: #5a1832;">
+            <h4 class="m-0 fw-bold"><i class="bi bi-book-half me-2"></i>NUEVO CURSO ACADÉMICO</h4>
+            <small>Complete los campos para registrar la asignatura en el plan de estudios</small>
+        </div>
+        
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="mb-3">
+                    <label asp-for="Codigo" class="form-label fw-bold"></label>
+                    <input asp-for="Codigo" class="form-control" placeholder="Ej: SIS-101" />
+                    <span asp-validation-for="Codigo" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreCurso" class="form-label fw-bold"></label>
+                    <input asp-for="NombreCurso" class="form-control" placeholder="Ej: Introducción a la programación" />
+                    <span asp-validation-for="NombreCurso" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Horario" class="form-label fw-bold"></label>
+                    <input asp-for="Horario" class="form-control" placeholder="Ej: Lunes 6:00 p. m." />
+                    <span asp-validation-for="Horario" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="Creditos" class="form-label fw-bold"></label>
+                        <input asp-for="Creditos" class="form-control" type="number" min="1" max="10" value="4" />
+                        <span asp-validation-for="Creditos" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label asp-for="Cupo" class="form-label fw-bold"></label>
+                        <select asp-for="Cupo" class="form-select">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Lleno">Lleno</option>
+                        </select>
+                        <span asp-validation-for="Cupo" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CarreraCodigo" class="form-label fw-bold"></label>
+                    <select asp-for="CarreraCodigo" class="form-select" asp-items="ViewBag.Carreras">
+                        <option value="">-- Seleccione la Carrera Destino --</option>
+                    </select>
+                    <span asp-validation-for="CarreraCodigo" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a asp-action="Index" class="btn btn-light border fw-bold px-3">Cancelar</a>
+                    <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #5a1832;">
+                        <i class="bi bi-save me-1"></i> Registrar Curso
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
