@@ -4185,11 +4185,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Usuario\\OneDrive - Universidad Fidélitas\\FIDELITAS\\2026\\II CUATRI\\Programación Avanzada\\SEM 15\\ENTREGABLE\\Proyecto\\ProyectoFinal_MoraCristian\\ProyectoFinal_MoraCristian.csproj",
+      "projectUniqueName": "C:\\Users\\Usuario\\source\\repos\\ProyectoFinal_MoraCristian\\ProyectoFinal_MoraCristian.csproj",
       "projectName": "ProyectoFinal_MoraCristian",
-      "projectPath": "C:\\Users\\Usuario\\OneDrive - Universidad Fidélitas\\FIDELITAS\\2026\\II CUATRI\\Programación Avanzada\\SEM 15\\ENTREGABLE\\Proyecto\\ProyectoFinal_MoraCristian\\ProyectoFinal_MoraCristian.csproj",
+      "projectPath": "C:\\Users\\Usuario\\source\\repos\\ProyectoFinal_MoraCristian\\ProyectoFinal_MoraCristian.csproj",
       "packagesPath": "C:\\Users\\Usuario\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Usuario\\OneDrive - Universidad Fidélitas\\FIDELITAS\\2026\\II CUATRI\\Programación Avanzada\\SEM 15\\ENTREGABLE\\Proyecto\\ProyectoFinal_MoraCristian\\obj\\",
+      "outputPath": "C:\\Users\\Usuario\\source\\repos\\ProyectoFinal_MoraCristian\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

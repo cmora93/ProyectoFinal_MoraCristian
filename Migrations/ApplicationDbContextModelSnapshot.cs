@@ -17,7 +17,7 @@ namespace ProyectoFinal_MoraCristian.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.14")
+                .HasAnnotation("ProductVersion", "8.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -197,67 +197,11 @@ namespace ProyectoFinal_MoraCristian.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("ProfesorCodigo")
-                        .HasColumnType("nvarchar(20)");
-
                     b.HasKey("Codigo");
 
                     b.HasIndex("CarreraCodigo");
 
-                    b.HasIndex("ProfesorCodigo");
-
                     b.ToTable("Cursos");
-                });
-
-            modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.Matricula", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("CursoCodigo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime>("FechaMatricula")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UsuarioId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CursoCodigo");
-
-                    b.HasIndex("UsuarioId");
-
-                    b.ToTable("Matriculas");
-                });
-
-            modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.Profesor", b =>
-                {
-                    b.Property<string>("Identificacion")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("Correo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Especialidad")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("NombreCompleto")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Identificacion");
-
-                    b.ToTable("Profesores");
                 });
 
             modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.UsuarioApplication", b =>
@@ -401,32 +345,7 @@ namespace ProyectoFinal_MoraCristian.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ProyectoFinal_MoraCristian.Models.Profesor", "Profesor")
-                        .WithMany("Cursos")
-                        .HasForeignKey("ProfesorCodigo");
-
                     b.Navigation("Carrera");
-
-                    b.Navigation("Profesor");
-                });
-
-            modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.Matricula", b =>
-                {
-                    b.HasOne("ProyectoFinal_MoraCristian.Models.Curso", "Curso")
-                        .WithMany("Matriculas")
-                        .HasForeignKey("CursoCodigo")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ProyectoFinal_MoraCristian.Models.UsuarioApplication", "Estudiante")
-                        .WithMany()
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Curso");
-
-                    b.Navigation("Estudiante");
                 });
 
             modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.UsuarioApplication", b =>
@@ -439,16 +358,6 @@ namespace ProyectoFinal_MoraCristian.Migrations
                 });
 
             modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.Carrera", b =>
-                {
-                    b.Navigation("Cursos");
-                });
-
-            modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.Curso", b =>
-                {
-                    b.Navigation("Matriculas");
-                });
-
-            modelBuilder.Entity("ProyectoFinal_MoraCristian.Models.Profesor", b =>
                 {
                     b.Navigation("Cursos");
                 });
