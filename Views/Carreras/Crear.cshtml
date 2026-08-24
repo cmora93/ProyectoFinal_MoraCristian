@@ -1,0 +1,41 @@
+﻿@model ProyectoFinal_MoraCristian.Models.Carrera
+
+@{
+    ViewData["Title"] = "Agregar Nueva Carrera";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Agregar nueva carrera</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Crear" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label for="Codigo" class="form-label font-weight-bold">Código de la Carrera</label>
+                    <input type="text" name="Codigo" id="Codigo" class="form-control" placeholder="Ejemplo: CAR-01" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="NombreCarrera" class="form-label font-weight-bold">Nombre de la Carrera</label>
+                    <input type="text" name="NombreCarrera" id="NombreCarrera" class="form-control" placeholder="Ej: Ingeniería en Sistemas" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="Estado" class="form-label font-weight-bold">Estado Inicial</label>
+                    <select name="Estado" id="Estado" class="form-select form-control">
+                        <option value="Activa">Activa</option>
+                        <option value="Inactiva">Inactiva</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">Atrás</a>
+                    <button type="submit" class="btn btn-success">Guardar Carrera</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

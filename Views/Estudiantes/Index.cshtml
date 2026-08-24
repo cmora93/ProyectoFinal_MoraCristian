@@ -1,0 +1,41 @@
+﻿@model ProyectoFinal_MoraCristian.Models.UsuarioApplication
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header text-white" style="background-color: #5a1832;">
+                    <h3 class="mb-0 fw-bold"><i class="bi bi-person-badge-fill me-2"></i>Información de Mi Perfil</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-secondary">NOMBRE COMPLETO:</div>
+                        <div class="col-sm-8 text-dark fs-5">@Model.NombreCompleto</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-secondary">IDENTIFICACIÓN:</div>
+                        <div class="col-sm-8 text-dark">@Model.Identificacion</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-secondary">CORREO ELECTRÓNICO:</div>
+                        <div class="col-sm-8 text-dark">@Model.Email</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-secondary">TELÉFONO:</div>
+                        <div class="col-sm-8 text-dark">@Model.Telefono</div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-end">
+                    <span class="badge p-2 bg-success fs-6">Estudiante Activo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

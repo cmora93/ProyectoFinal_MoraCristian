@@ -1,0 +1,130 @@
+﻿@model IEnumerable<ProyectoFinal_MoraCristian.Models.Curso>
+
+@{
+    ViewData["Title"] = "Seleccionar Cursos";
+    // Obtenemos la lista de códigos matriculados de forma segura
+    var matriculados = ViewBag.CursosMatriculados as List<string> ?? new List<string>();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center p-3 mb-4 text-dark bg-light rounded border-start border-4 shadow-sm" style="border-color: #5a1832 !important;">
+        <div>
+            <h4 class="mb-1 fw-bold" style="color: #5a1832;">Oferta Académica: @ViewBag.NombreCarrera</h4>
+            <p class="text-muted mb-0 small">Seleccione los cursos disponibles que desea inscribir en su periodo académico actual.</p>
+        </div>
+        <!-- Botón para generar el recibo -->
+        <a asp-action="Recibo" target="_blank" class="btn btn-outline-dark fw-bold shadow-sm">
+            <i class="bi bi-printer-fill me-1"></i> Finalizar y Ver Recibo
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3" style="width: 15%;">Código</th>
+                        <th style="width: 40%;">Asignatura</th>
+                        <th style="width: 20%;">Horario</th>
+                        <th style="width: 10%;">Créditos</th>
+                        <th class="text-center" style="width: 15%;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="5" class="text-center text-muted p-4">No hay cursos disponibles configurados para esta carrera.</td></tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-bold text-secondary">@item.Codigo</td>
+                            <td class="fw-bold text-dark">@item.NombreCurso</td>
+                            <td class="text-muted small"><i class="bi bi-clock me-1"></i>@item.Horario</td>
+                            <td><span class="badge bg-secondary">@item.Creditos Cred.</span></td>
+                            <td class="text-center">
+                                @if (matriculados.Contains(item.Codigo))
+                                {
+                                    <!-- Formulario para Quitar Matrícula -->
+                                    <form asp-action="QuitarMatriculaCurso" method="post" class="form-ajax">
+                                        <input type="hidden" name="cursoCodigo" value="@item.Codigo" />
+                                        <button type="submit" class="btn btn-sm btn-danger fw-bold px-3 shadow-sm btn-accion">
+                                            <i class="bi bi-trash-fill me-1"></i> Quitar
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <!-- Formulario para Inscribir Matrícula -->
+                                    <form asp-action="ConfirmarMatriculaCurso" method="post" class="form-ajax">
+                                        <input type="hidden" name="cursoCodigo" value="@item.Codigo" />
+                                        <button type="submit" class="btn btn-sm text-white fw-bold px-3 shadow-sm btn-accion" style="background-color: #5a1832;">
+                                            <i class="bi bi-plus-circle me-1"></i> Inscribir
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Buscamos TODOS los formularios (Inscribir o Quitar)
+            const formularios = document.querySelectorAll('.form-ajax');
+            
+            formularios.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault(); 
+
+                    const btn = form.querySelector('.btn-accion');
+                    const url = form.action;
+                    const formData = new FormData(form); 
+
+                    const originalText = btn.innerHTML;
+                    btn.disabled = true;
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>...';
+
+                    fetch(url, {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: '¡Completado!',
+                                text: data.message,
+                                confirmButtonColor: '#5a1832'
+                            }).then(() => {
+                                // Recargamos la página tras el éxito para que los botones cambien
+                                window.location.reload(); 
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Atención',
+                                text: data.message,
+                                confirmButtonColor: '#5a1832'
+                            });
+                            btn.disabled = false;
+                            btn.innerHTML = originalText;
+                        }
+                    })
+                    .catch(error => {
+                        Swal.fire({ icon: 'error', title: 'Error', text: 'Ocurrió un problema.', confirmButtonColor: '#5a1832' });
+                        btn.disabled = false;
+                        btn.innerHTML = originalText;
+                    });
+                });
+            });
+        });
+    </script>
+}

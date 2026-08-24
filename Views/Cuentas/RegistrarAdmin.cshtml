@@ -1,0 +1,66 @@
+﻿@model ProyectoFinal_MoraCristian.Models.RegistroViewModel
+
+@{
+    ViewData["Title"] = "Registro de Administrador";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto" style="max-width: 600px; border-top: 5px solid #212529;">
+        <div class="card-header text-white text-center bg-dark">
+            <h4 class="m-0 fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>CONTROL DE ACCESO institucional</h4>
+            <small>Registro de nuevas credenciales de nivel: <strong>Administrador</strong></small>
+        </div>
+        
+        <div class="card-body p-4">
+            <form asp-action="RegistrarAdmin" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreCompleto" class="form-label font-weight-bold">Nombre Completo</label>
+                    <input asp-for="NombreCompleto" class="form-control" placeholder="Ej. Ing. Carlos Alvarado" />
+                    <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Identificacion" class="form-label">Identificación Funcionario</label>
+                    <input asp-for="Identificacion" class="form-control" placeholder="Formato físico o DIMEX" />
+                    <span asp-validation-for="Identificacion" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Correo Electrónico Corp.</label>
+                    <input asp-for="Email" class="form-control" type="email" placeholder="usuario@universidad.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Contraseña de Seguridad</label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telefono" class="form-label">Teléfono de Contacto</label>
+                    <input asp-for="Telefono" class="form-control" />
+                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-dark fw-bold btn-block shadow-sm">
+                        Asignar y Crear Perfil Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card-footer text-center bg-light">
+            <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted">
+                <i class="bi bi-arrow-left me-1"></i> Cancelar y regresar al inicio
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
