@@ -2,51 +2,74 @@
 
 @{
     ViewData["Title"] = "Gestión de Cursos";
+    int currentPage = ViewBag.PageIndex != null ? (int)ViewBag.PageIndex : 1;
+    int totalPages = ViewBag.TotalPages != null ? (int)ViewBag.TotalPages : 1;
 }
 
 <div class="container mt-4">
-    <div class="p-3 mb-4 text-white rounded shadow-sm" style="background-color: #5a1832;">
-        <h4 class="mb-1 fw-bold">PERFIL ADMINISTRADOR</h4>
-        
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center p-3 mb-4 text-dark bg-light rounded border-start border-4 shadow-sm" style="border-color: #5a1832 !important;">
+        <div>
+            <h4 class="mb-1 fw-bold" style="color: #5a1832;">Gestión de Cursos</h4>
+            <p class="text-muted mb-0 small">Administra la oferta académica, horarios y cupos.</p>
+        </div>
+        <a asp-action="Create" class="btn text-white fw-bold shadow-sm" style="background-color: #5a1832;">
+            <i class="bi bi-plus-circle me-1"></i> Nuevo Curso
+        </a>
     </div>
 
+    <!-- Panel de Filtros -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body bg-light">
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label text-muted small fw-bold mb-1">Buscar por Nombre o Código</label>
+                    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Ej. Introducción..." />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-muted small fw-bold mb-1">Filtrar por Créditos</label>
+                    <input type="number" name="creditosFilter" value="@ViewData["CurrentCreditos"]" class="form-control" placeholder="Ej. 4" min="1" max="10" />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-secondary fw-bold w-100"><i class="bi bi-search me-1"></i> Filtrar Resultados</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de Datos -->
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
                         <th class="ps-3">Código</th>
-                        <th>Curso</th>
-                        <th>Horario</th>
+                        <th>Nombre</th>
                         <th>Créditos</th>
-                        <th>Cupo</th>
                         <th>Carrera</th>
+                        <th>Profesor</th>
+                        <th>Cupo</th>
                         <th class="text-center">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @if(!Model.Any())
+                    @if (!Model.Any())
                     {
-                        <tr>
-                            <td colspan="7" class="text-center text-muted p-4">No hay cursos registrados todavía.</td>
-                        </tr>
+                        <tr><td colspan="7" class="text-center text-muted p-4">No se encontraron cursos con los filtros aplicados.</td></tr>
                     }
-                    @foreach (var item in Model)
-                    {
+                    @foreach (var item in Model) {
                         <tr>
                             <td class="ps-3 fw-bold text-secondary">@item.Codigo</td>
                             <td class="fw-bold text-dark">@item.NombreCurso</td>
-                            <td class="text-muted small">@item.Horario</td>
-                            <td><span class="badge bg-secondary">@item.Creditos Cred.</span></td>
+                            <td><span class="badge bg-secondary">@item.Creditos</span></td>
+                            <td>@(item.Carrera != null ? item.Carrera.NombreCarrera : "N/A")</td>
+                            <td>@(item.Profesor != null ? item.Profesor.NombreCompleto : "Sin asignar")</td>
                             <td>
-                                <span class="badge @(item.Cupo == "Disponible" ? "bg-success" : "bg-danger")">
-                                    @item.Cupo
-                                </span>
+                                <span class="badge @(item.Cupo == "Disponible" ? "bg-success" : "bg-danger")">@item.Cupo</span>
                             </td>
-                            <td class="text-primary fw-semibold">@(item.Carrera != null ? item.Carrera.NombreCarrera : "Sin Carrera")</td>
                             <td class="text-center">
-                                <a asp-action="Edit" asp-route-id="@item.Codigo" class="btn btn-sm btn-outline-primary px-2 me-1"><i class="bi bi-pencil"></i></a>
-                                <a asp-action="Delete" asp-route-id="@item.Codigo" class="btn btn-sm btn-outline-danger px-2"><i class="bi bi-trash"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.Codigo" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil-square"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Codigo" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
                             </td>
                         </tr>
                     }
@@ -55,9 +78,26 @@
         </div>
     </div>
 
-    <div class="mt-4">
-        <a asp-action="Create" class="btn text-white fw-bold px-3 shadow-sm" style="background-color: #5a1832;">
-            <i class="bi bi-plus-circle me-1"></i> Agregar nuevo curso
-        </a>
-    </div>
+    <!-- Paginación -->
+    @if (totalPages > 1)
+    {
+        <nav class="mt-4 d-flex justify-content-center">
+            <ul class="pagination">
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@(currentPage - 1)" asp-route-searchString="@ViewData["CurrentFilter"]" asp-route-creditosFilter="@ViewData["CurrentCreditos"]">Anterior</a>
+                </li>
+                
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-pageNumber="@i" asp-route-searchString="@ViewData["CurrentFilter"]" asp-route-creditosFilter="@ViewData["CurrentCreditos"]" style="@(i == currentPage ? "background-color: #5a1832; border-color: #5a1832;" : "")">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@(currentPage + 1)" asp-route-searchString="@ViewData["CurrentFilter"]" asp-route-creditosFilter="@ViewData["CurrentCreditos"]">Siguiente</a>
+                </li>
+            </ul>
+        </nav>
+    }
 </div>

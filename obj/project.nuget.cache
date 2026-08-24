@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UANXcFgNUfk=",
+  "dgSpecHash": "TmjM2Ik1xKY=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Usuario\\source\\repos\\ProyectoFinal_MoraCristian\\ProyectoFinal_MoraCristian.csproj",
+  "projectFilePath": "C:\\Users\\Usuario\\OneDrive - Universidad Fidélitas\\FIDELITAS\\2026\\II CUATRI\\Programación Avanzada\\SEM 15\\ENTREGABLE\\Proyecto\\ProyectoFinal_MoraCristian\\ProyectoFinal_MoraCristian.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Usuario\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\Usuario\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
