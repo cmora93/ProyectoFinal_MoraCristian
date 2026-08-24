@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoFinal_MoraCristian")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+687febaae1f883a659b7d60ba3555e2e06e7f174")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b055e4a4374a37941208aae8d20d39cf7b7a350")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoFinal_MoraCristian")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoFinal_MoraCristian")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -57,14 +57,6 @@
                     <span asp-validation-for="CarreraCodigo" class="text-danger"></span>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <label asp-for="ProfesorCodigo" class="form-label fw-bold"></label>
-                    <select asp-for="ProfesorCodigo" class="form-select" asp-items="ViewBag.ProfesorCodigo">
-                        <option value="">-- Sin asignar --</option>
-                    </select>
-                    <span asp-validation-for="ProfesorCodigo" class="text-danger"></span>
-                </div>
-
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
                     <a asp-action="Index" class="btn btn-light border fw-bold px-3">Cancelar</a>
                     <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #5a1832;">

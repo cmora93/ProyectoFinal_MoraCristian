@@ -6,7 +6,6 @@ namespace ProyectoFinal_MoraCristian.Models
     public class Curso
     {
         [Key]
-     
         [Display(Name = "Código")]
         public string Codigo { get; set; } // Ejemplo: SIS-101
 
@@ -23,28 +22,12 @@ namespace ProyectoFinal_MoraCristian.Models
         [Required]
         public string Cupo { get; set; } = "Disponible"; // Disponible / Lleno
 
-        // ---------------------------------------------------
-        // RELACIÓN 1: ASOCIACIÓN CON LA CARRERA (Correcta)
-        // ---------------------------------------------------
+        // Clave foránea para asociar el curso a una carrera
         [Required]
         [Display(Name = "Carrera")]
         public string CarreraCodigo { get; set; }
 
         [ForeignKey("CarreraCodigo")]
         public Carrera? Carrera { get; set; }
-
-        // ---------------------------------------------------
-        // RELACIÓN 2: ASOCIACIÓN CON EL PROFESOR (Faltante)
-        // ---------------------------------------------------
-        [Display(Name = "Profesor Asignado")]
-        public string? ProfesorCodigo { get; set; } // O int, dependiendo de cómo hagas la llave del Profesor
-
-        [ForeignKey("ProfesorCodigo")]
-        public Profesor? Profesor { get; set; }
-
-        // ---------------------------------------------------
-        // RELACIÓN 3: ASOCIACIÓN CON MATRÍCULAS (Faltante)
-        // ---------------------------------------------------
-        public ICollection<Matricula>? Matriculas { get; set; }
     }
-}
+}   
