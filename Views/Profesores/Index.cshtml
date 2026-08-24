@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ProyectoFinal_MoraCristian.Models.Profesor>
+@{ ViewData["Title"] = "Gestión de Profesores"; }
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center p-3 mb-4 text-dark bg-light rounded border-start border-4 shadow-sm" style="border-color: #5a1832 !important;">
+        <div>
+            <h4 class="mb-1 fw-bold" style="color: #5a1832;">Gestión de Docentes</h4>
+            <p class="text-muted mb-0 small">Administra los profesores del sistema.</p>
+        </div>
+        <a asp-action="Create" class="btn text-white fw-bold shadow-sm" style="background-color: #5a1832;">
+            <i class="bi bi-person-plus-fill me-1"></i> Nuevo Profesor
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">@Html.DisplayNameFor(model => model.Identificacion)</th>
+                        <th>@Html.DisplayNameFor(model => model.NombreCompleto)</th>
+                        <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                        <th>@Html.DisplayNameFor(model => model.Especialidad)</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td class="ps-3 fw-bold text-secondary">@Html.DisplayFor(modelItem => item.Identificacion)</td>
+                            <td class="fw-bold text-dark">@Html.DisplayFor(modelItem => item.NombreCompleto)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+                            <td><span class="badge bg-info text-dark">@Html.DisplayFor(modelItem => item.Especialidad)</span></td>
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.Identificacion" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil-square"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Identificacion" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

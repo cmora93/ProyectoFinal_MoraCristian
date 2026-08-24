@@ -1,0 +1,45 @@
+﻿@model ProyectoFinal_MoraCristian.Models.Profesor
+@{ ViewData["Title"] = "Editar Profesor"; }
+
+<div class="container mt-4">
+    <div class="p-3 mb-4 text-dark bg-light rounded border-start border-4 shadow-sm" style="border-color: #5a1832 !important;">
+        <h4 class="mb-1 fw-bold" style="color: #5a1832;">Editar Docente</h4>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Identificacion" />
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Identificacion" class="form-label fw-bold"></label>
+                        <input asp-for="Identificacion" class="form-control bg-light" disabled />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NombreCompleto" class="form-label fw-bold"></label>
+                        <input asp-for="NombreCompleto" class="form-control" />
+                        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Correo" class="form-label fw-bold"></label>
+                        <input asp-for="Correo" type="email" class="form-control" />
+                        <span asp-validation-for="Correo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Especialidad" class="form-label fw-bold"></label>
+                        <input asp-for="Especialidad" class="form-control" />
+                        <span asp-validation-for="Especialidad" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #5a1832;">Actualizar</button>
+                    <a asp-action="Index" class="btn btn-secondary px-4 ms-2">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts { @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} }
