@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.37328.6
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoFinal_MoraCristian", "ProyectoFinal_MoraCristian.csproj", "{2D82C43E-29ED-4AB8-80DB-4C3E2353B5B1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoFinal_MoraCristian.Tests", "..\royectoFinal_MoraCristian.Tests\ProyectoFinal_MoraCristian.Tests.csproj", "{C20C1917-215D-47D2-81B2-73B872DF7F54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{2D82C43E-29ED-4AB8-80DB-4C3E2353B5B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2D82C43E-29ED-4AB8-80DB-4C3E2353B5B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2D82C43E-29ED-4AB8-80DB-4C3E2353B5B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C20C1917-215D-47D2-81B2-73B872DF7F54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C20C1917-215D-47D2-81B2-73B872DF7F54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C20C1917-215D-47D2-81B2-73B872DF7F54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C20C1917-215D-47D2-81B2-73B872DF7F54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

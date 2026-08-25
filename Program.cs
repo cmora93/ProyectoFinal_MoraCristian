@@ -31,6 +31,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddControllersWithViews();
+
+// --- CORRECCIÓN DE SWAGGER AQUÍ ---
+builder.Services.AddEndpointsApiExplorer(); // <- LÍNEA AGREGADA: Necesaria para que Swagger detecte las APIs
+builder.Services.AddSwaggerGen();           // Habilita la generación de Swagger
+// ----------------------------------
+
 builder.Services.AddRazorPages(); // Requerido por las vistas Scaffolded de Identity
 
 var app = builder.Build();
@@ -48,6 +54,13 @@ app.UseStaticFiles();
 
 // 1. PRIMERO SIEMPRE VA EL ENRUTAMIENTO
 app.UseRouting();
+
+// Activa el middleware de Swagger
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Sistema de Matrícula V1");
+});
 
 // 2. LUEGO VA LA SEGURIDAD (En este orden estricto)
 app.UseAuthentication();
